@@ -1,0 +1,17 @@
+name: Download PGVecto Image
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull PGVecto Image
+        run: |
+          # 拉取带向量插件的特定数据库镜像
+          docker pull tensorchord/pgvecto-rs:pg14-v0.2.0
+          # 将其保存为 tar 文件
+          docker save tensorchord/pgvecto-rs:pg14-v0.2.0 > pgvecto.tar
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pgvecto-image
+          path: pgvecto.tar
